@@ -18,5 +18,9 @@
 - Fake the initial migration
   - `./run.sh python manage.py migrate core 0001 --fake`
   - `./run.sh python manage.py showmigrations` (confirm `core` migrated to 0001)
+- Run the copy users to Django migration
+  - `./run.sh python manage.py migrate core 0002`
+  - `./run.sh python manage.py showmigrations` (confirm `core` migrated to 0001)
+- Manually add a user to auth_user with ID `0`
 - Run the rest of the migrations
   - `./run.sh python manage.py migrate core`
