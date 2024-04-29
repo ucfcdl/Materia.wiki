@@ -6,21 +6,12 @@
 # DB Migrations test procedure
 
 - Start from a completely empty database
-- Import `materia_qa_full.sql`
+- Import `materia_qa_full.sql` via SequelAce
 - Change `log_activity` engine from MyISAM to InnoDB
-- Migrate everything except `core`:
-  - `./run.sh python manage.py showmigrations` (should be empty)
-  - `./run.sh python manage.py migrate admin`
-  - `./run.sh python manage.py migrate auth`
-  - `./run.sh python manage.py migrate contenttypes` (may be already done, that's fine)
-  - `./run.sh python manage.py migrate sessions`
-  - `./run.sh python manage.py showmigrations` (confirm all but `core` migrated)
-- Fake the initial migration
-  - `./run.sh python manage.py migrate core 0001 --fake`
-  - `./run.sh python manage.py showmigrations` (confirm `core` migrated to 0001)
+- Migrate everything except `core` and fake the initial `core` migration:
+  - `./run.sh python manage.py fake_current_db`
 - Run the copy users to Django migration
   - `./run.sh python manage.py migrate core 0002`
   - `./run.sh python manage.py showmigrations` (confirm `core` migrated to 0002)
-- Manually add a user to auth_user with ID `0`
 - Run the rest of the migrations
   - `./run.sh python manage.py migrate core`
