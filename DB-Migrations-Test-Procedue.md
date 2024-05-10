@@ -7,8 +7,7 @@
 
 - Start from a completely empty database
 - Import `materia_qa_full.sql` via SequelAce
-- Change `log_activity` engine from MyISAM to InnoDB
-- Migrate everything except `core` and fake the initial `core` migration:
+- Migrate everything except `core` and fake the initial `core` migration, change `log_activity` engine from MyISAM to InnoDB, and add `id` columns to tables that previously used compound primary keys:
   - `./run.sh python manage.py fake_current_db`
 - Run the copy users to Django migration
   - `./run.sh python manage.py migrate core 0002`
